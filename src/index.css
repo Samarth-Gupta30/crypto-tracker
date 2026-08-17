@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cryptoBg: #0b0e11;      /* Deep underlying application canvas */
+  --color-cryptoSurface: #181a20; /* Layered cards and container blocks */
+  --color-cryptoBorder: #2b3139;  /* Structural dividing grids */
+  --color-textMain: #eaecef;      /* Highly visible text digits */
+  --color-textMuted: #848e9c;     /* Subdued context labels */
+  --color-cryptoUp: #0ecb81;      /* Neon market profit trend green */
+  --color-cryptoDown: #f6465d;    /* Neon market loss trend red */
+  
+  --animate-marquee: marquee 25s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(50%); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+/* Remove layout spacing issues on number input selectors globally */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+@keyframes fogGreen {
+  0% {
+    transform: translateX(-80px) translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateX(40px) translateY(-20px) scale(1.08);
+  }
+
+  100% {
+    transform: translateX(-80px) translateY(0px) scale(1);
+  }
+}
+
+@keyframes fogRed {
+  0% {
+    transform: translateX(80px) translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateX(-40px) translateY(-25px) scale(1.05);
+  }
+
+  100% {
+    transform: translateX(80px) translateY(0px) scale(1);
+  }
+}
+
+.animate-fogGreen {
+  animation: fogGreen 18s ease-in-out infinite;
+}
+
+.animate-fogRed {
+  animation: fogRed 22s ease-in-out infinite;
+}
